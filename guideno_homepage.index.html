@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Find and compare renovation parties, explore renovation ideas, and make more informed decisions for your home.">
+    <title>GUIDENO | Find Trusted Renovation Parties</title>
+
+    <style>
+        :root {
+            --primary-blue: #65A9D8;
+            --primary-blue-dark: #347eaf;
+            --dark-blue: #19344A;
+            --text-color: #263746;
+            --muted-text: #687987;
+            --background: #ffffff;
+            --secondary-bg: #f4f7fa;
+            --border-color: #dce5ec;
+            --white: #ffffff;
+            --shadow: 0 14px 38px rgba(25, 52, 74, 0.09);
+            --content-width: 1180px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--text-color);
+            background: var(--background);
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, input, select {
+            font: inherit;
+        }
+
+        button, a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .site-header {
+            min-height: 76px;
+            padding: 0 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+            background: var(--white);
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+            z-index: 5;
+        }
+
+        .logo {
+            color: var(--dark-blue);
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .main-nav a {
+            color: #536575;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .main-nav a:hover {
+            color: var(--primary-blue-dark);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-login {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 0;
+            border-radius: 5px;
+            padding: 13px 20px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .button:hover {
+            transform: translateY(-1px);
+        }
+
+        .button-primary {
+            color: var(--white);
+            background: var(--primary-blue);
+        }
+
+        .button-primary:hover {
+            background: var(--primary-blue-dark);
+        }
+
+        .button-dark {
+            color: var(--white);
+            background: var(--dark-blue);
+        }
+
+        .button-dark:hover {
+            background: #254b68;
+        }
+
+        .hero {
+            min-height: 590px;
+            padding: 90px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            background-image:
+                linear-gradient(rgba(8, 25, 38, 0.58), rgba(8, 25, 38, 0.72)),
+                url("hero-kitchen.jpg");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .eyebrow {
+            margin: 0 0 12px;
+            color: var(--primary-blue-dark);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero .eyebrow {
+            color: #c8e8ff;
+        }
+
+        .hero h1 {
+            max-width: 850px;
+            margin: 0 auto 18px;
+            color: var(--white);
+            font-size: clamp(38px, 5vw, 60px);
+            line-height: 1.08;
+            letter-spacing: -1.5px;
+        }
+
+        .hero-description {
+            max-width: 680px;
+            margin: 0 auto;
+            color: rgba(255,255,255,0.92);
+            font-size: 18px;
+        }
+
+        .hero-search {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr auto;
+            gap: 8px;
+            max-width: 850px;
+            margin: 34px auto 0;
+            padding: 8px;
+            background: var(--white);
+            border-radius: 7px;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-search input,
+        .hero-search select {
+            width: 100%;
+            min-width: 0;
+            padding: 13px 14px;
+            color: var(--text-color);
+            background: var(--white);
+            border: 1px solid transparent;
+            border-radius: 4px;
+            outline: none;
+        }
+
+        .hero-search input:focus,
+        .hero-search select:focus {
+            border-color: var(--primary-blue);
+        }
+
+        .hero-note {
+            margin-top: 15px;
+            color: rgba(255,255,255,0.82);
+            font-size: 13px;
+        }
+
+        .section {
+            padding: 82px 6%;
+        }
+
+        .section-inner {
+            max-width: var(--content-width);
+            margin: 0 auto;
+        }
+
+        .section-heading {
+            max-width: 700px;
+            margin: 0 auto 42px;
+            text-align: center;
+        }
+
+        .section-heading h2 {
+            margin: 0 0 12px;
+            color: var(--dark-blue);
+            font-size: clamp(28px, 3vw, 38px);
+            line-height: 1.2;
+        }
+
+        .section-heading p {
+            margin: 0;
+            color: var(--muted-text);
+        }
+
+        .trust-grid,
+        .category-grid,
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .trust-card,
+        .category-card,
+        .feature-card {
+            padding: 25px 22px;
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+        }
+
+        .trust-number {
+            display: inline-flex;
+            width: 38px;
+            height: 38px;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            color: var(--primary-blue-dark);
+            background: #eaf5fc;
+            border-radius: 50%;
+            font-weight: 800;
+        }
+
+        .trust-card h3,
+        .category-card h3,
+        .feature-card h3 {
+            margin: 0 0 8px;
+            color: var(--dark-blue);
+            font-size: 17px;
+        }
+
+        .trust-card p,
+        .category-card p,
+        .feature-card p {
+            margin: 0;
+            color: var(--muted-text);
+            font-size: 14px;
+        }
+
+        .categories-section {
+            background: var(--secondary-bg);
+        }
+
+        .category-card {
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .category-tag {
+            margin-bottom: 13px;
+            color: var(--primary-blue-dark);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .ai-section {
+            background: var(--white);
+        }
+
+        .ai-layout {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            align-items: center;
+            gap: 55px;
+        }
+
+        .ai-copy h2 {
+            margin: 0 0 15px;
+            color: var(--dark-blue);
+            font-size: clamp(30px, 3.5vw, 42px);
+            line-height: 1.15;
+        }
+
+        .ai-copy > p:not(.eyebrow) {
+            color: var(--muted-text);
+        }
+
+        .ai-steps {
+            margin: 22px 0;
+            padding-left: 20px;
+            color: var(--muted-text);
+        }
+
+        .ai-upload {
+            display: block;
+            margin: 20px 0 12px;
+            padding: 15px;
+            background: var(--secondary-bg);
+            border: 1px dashed #9abbd1;
+            border-radius: 5px;
+        }
+
+        .ai-upload input {
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .ai-preview {
+            min-height: 390px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 7px;
+            overflow: hidden;
+        }
+
+        .ai-preview-placeholder {
+            max-width: 300px;
+            color: var(--muted-text);
+        }
+
+        .ai-preview-placeholder strong {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--dark-blue);
+            font-size: 18px;
+        }
+
+        #previewImage {
+            display: none;
+            width: 100%;
+            max-height: 460px;
+            object-fit: contain;
+            border-radius: 4px;
+        }
+
+        .small-note {
+            margin: 12px 0 0;
+            color: var(--muted-text);
+            font-size: 12px;
+        }
+
+        .status-message {
+            min-height: 24px;
+            margin: 12px 0 0;
+            color: var(--primary-blue-dark);
+            font-size: 13px;
+        }
+
+        .companies-section {
+            background: var(--secondary-bg);
+        }
+
+        .empty-state {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 34px;
+            text-align: center;
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+        }
+
+        .empty-state h3 {
+            margin: 0 0 8px;
+            color: var(--dark-blue);
+        }
+
+        .empty-state p {
+            margin: 0;
+            color: var(--muted-text);
+        }
+
+        .calculator-section {
+            background: var(--white);
+        }
+
+        .calculator-panel {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 32px;
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 7px;
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .form-field label {
+            display: block;
+            margin-bottom: 7px;
+            color: var(--dark-blue);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .form-field input,
+        .form-field select {
+            width: 100%;
+            min-height: 46px;
+            padding: 10px 12px;
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+        }
+
+        .calculator-result {
+            margin-top: 24px;
+            padding: 22px;
+            text-align: center;
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+        }
+
+        .calculator-result span {
+            display: block;
+            color: var(--muted-text);
+            font-size: 13px;
+        }
+
+        .calculator-result strong {
+            display: block;
+            margin-top: 5px;
+            color: var(--dark-blue);
+            font-size: clamp(24px, 4vw, 34px);
+        }
+
+        .calculator-disclaimer {
+            margin: 12px 0 0;
+            color: var(--muted-text);
+            font-size: 12px;
+        }
+
+        .articles-section {
+            background: var(--secondary-bg);
+        }
+
+        .article-preview {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .article-box {
+            min-height: 145px;
+            padding: 22px;
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+        }
+
+        .article-box h3 {
+            margin: 0 0 8px;
+            color: var(--dark-blue);
+            font-size: 16px;
+        }
+
+        .article-box p {
+            margin: 0;
+            color: var(--muted-text);
+            font-size: 14px;
+        }
+
+        .site-footer {
+            padding: 42px 6%;
+            color: rgba(255,255,255,0.78);
+            background: var(--dark-blue);
+        }
+
+        .footer-inner {
+            max-width: var(--content-width);
+            margin: 0 auto;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .footer-brand {
+            color: var(--white);
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 13px;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .copyright {
+            max-width: var(--content-width);
+            margin: 28px auto 0;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255,255,255,0.18);
+            font-size: 12px;
+        }
+
+        @media (max-width: 900px) {
+            .trust-grid,
+            .category-grid,
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .ai-layout {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .main-nav {
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .site-header {
+                padding: 15px 5%;
+                align-items: flex-start;
+                flex-wrap: wrap;
+            }
+
+            .main-nav {
+                order: 3;
+                width: 100%;
+                justify-content: space-between;
+                gap: 10px;
+            }
+
+            .main-nav a {
+                font-size: 12px;
+            }
+
+            .nav-actions {
+                gap: 9px;
+            }
+
+            .nav-login {
+                font-size: 12px;
+            }
+
+            .nav-actions .button {
+                padding: 9px 12px;
+                font-size: 12px;
+            }
+
+            .hero {
+                min-height: 560px;
+                padding: 70px 5%;
+            }
+
+            .hero-search {
+                grid-template-columns: 1fr;
+                padding: 10px;
+            }
+
+            .section {
+                padding: 62px 5%;
+            }
+
+            .trust-grid,
+            .category-grid,
+            .article-preview,
+            .calculator-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .calculator-panel {
+                padding: 20px;
+            }
+
+            .ai-preview {
+                min-height: 270px;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <a class="logo" href="#home">GUIDENO</a>
+
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="#home">HOME</a>
+            <a href="#companies">COMPANIES</a>
+            <a href="#ai-renovation">AI DESIGN</a>
+            <a href="#projects">PROJECTS</a>
+            <a href="#about">ABOUT</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a class="nav-login" href="#contact">LOG IN</a>
+            <a class="button button-primary" href="#contact">SIGN UP</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <p class="eyebrow">A smarter way to renovate</p>
+                <h1>Find Trusted Renovation Companies</h1>
+                <p class="hero-description">
+                    Compare renovation professionals, explore project ideas,
+                    and make more informed decisions for your home.
+                </p>
+
+                <form class="hero-search" id="companySearchForm">
+                    <input
+                        type="search"
+                        id="companySearchInput"
+                        placeholder="Company name or service"
+                        aria-label="Company name or service"
+                    >
+
+                    <select id="searchCategory" aria-label="Choose service category">
+                        <option value="">All categories</option>
+                        <option value="Interior Design">Interior Design</option>
+                        <option value="Kitchen Cabinet">Kitchen Cabinet</option>
+                        <option value="Painting">Painting</option>
+                        <option value="Electrical">Electrical</option>
+                    </select>
+
+                    <button class="button button-primary" type="submit">FIND COMPANIES</button>
+                </form>
+
+                <p class="hero-note">Search renovation services and compare your options.</p>
+                <p class="status-message" id="searchMessage" role="status"></p>
+            </div>
+        </section>
+
+        <section class="section" id="about">
+            <div class="section-inner">
+                <div class="section-heading">
+                    <p class="eyebrow">Make informed decisions</p>
+                    <h2>Why Use GUIDENO?</h2>
+                    <p>
+                        Renovation is a major decision. We aim to make it easier
+                        to research companies and compare the information available.
+                    </p>
+                </div>
+
+                <div class="trust-grid">
+                    <article class="trust-card">
+                        <span class="trust-number">01</span>
+                        <h3>Compare Companies</h3>
+                        <p>Review company profiles and compare services before you decide.</p>
+                    </article>
+
+                    <article class="trust-card">
+                        <span class="trust-number">02</span>
+                        <h3>Understand Reviews</h3>
+                        <p>See customer feedback and rating information in one place.</p>
+                    </article>
+
+                    <article class="trust-card">
+                        <span class="trust-number">03</span>
+                        <h3>Explore Real Projects</h3>
+                        <p>Review project examples to understand a company's work.</p>
+                    </article>
+
+                    <article class="trust-card">
+                        <span class="trust-number">04</span>
+                        <h3>Make Your Own Choice</h3>
+                        <p>Compare the available information and contact companies directly.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section categories-section" id="companies">
+            <div class="section-inner">
+                <div class="section-heading">
+                    <p class="eyebrow">Explore services</p>
+                    <h2>Find Renovation Professionals</h2>
+                    <p>Start with the service you need. More categories can be added as the platform grows.</p>
+                </div>
+
+                <div class="category-grid">
+                    <a class="category-card" href="#companySearchForm" data-category="Interior Design">
+                        <span class="category-tag">01 / Design</span>
+                        <h3>Interior Design</h3>
+                        <p>Explore interior design services.</p>
+                    </a>
+
+                    <a class="category-card" href="#companySearchForm" data-category="Kitchen Cabinet">
+                        <span class="category-tag">02 / Kitchen</span>
+                        <h3>Kitchen Cabinet</h3>
+                        <p>Explore kitchen cabinet professionals.</p>
+                    </a>
+
+                    <a class="category-card" href="#companySearchForm" data-category="Painting">
+                        <span class="category-tag">03 / Finishing</span>
+                        <h3>Painting</h3>
+                        <p>Explore painting services.</p>
+                    </a>
+
+                    <a class="category-card" href="#companySearchForm" data-category="Electrical">
+                        <span class="category-tag">04 / Electrical</span>
+                        <h3>Electrical</h3>
+                        <p>Explore electrical services.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section ai-section" id="ai-renovation">
+            <div class="section-inner ai-layout">
+                <div class="ai-copy">
+                    <p class="eyebrow">AI renovation visualizer</p>
+                    <h2>Visualize Your Dream Home</h2>
+                    <p>
+                        Upload a photo of your room to preview it on this page.
+                        The planned AI tool will help you explore new renovation ideas.
+                    </p>
+
+                    <ol class="ai-steps">
+                        <li>Upload a photo of your room.</li>
+                        <li>Choose a renovation style.</li>
+                        <li>Generate a new design concept.</li>
+                    </ol>
+
+                    <label class="ai-upload" for="roomPhoto">
+                        <strong>Upload your room photo</strong>
+                        <input type="file" id="roomPhoto" accept="image/*">
+                    </label>
+
+                    <button class="button button-primary" type="button" id="generateDesignButton">
+                        GENERATE MY AI DESIGN
+                    </button>
+
+                    <p class="small-note">
+                        Photo preview works now. AI image generation still needs to be connected to an AI service.
+                    </p>
+                    <p class="status-message" id="aiMessage" role="status"></p>
+                </div>
+
+                <div class="ai-preview">
+                    <div class="ai-preview-placeholder" id="previewPlaceholder">
+                        <strong>Your room preview will appear here</strong>
+                        Upload a photo to see it in this space.
+                    </div>
+                    <img id="previewImage" alt="Preview of your uploaded room">
+                </div>
+            </div>
+        </section>
+
+        <section class="section companies-section" id="projects">
+            <div class="section-inner">
+                <div class="section-heading">
+                    <p class="eyebrow">Discover and compare</p>
+                    <h2>Renovation Companies & Projects</h2>
+                    <p>
+                        Explore company profiles, customer reviews and project examples.
+                        Listings will appear here as the directory is populated.
+                    </p>
+                </div>
+
+                <div class="empty-state">
+                    <h3>Company listings are being prepared</h3>
+                    <p>
+                        This section is ready for company profiles, ratings,
+                        review summaries and renovation project photos.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section calculator-section" id="calculator">
+            <div class="section-inner">
+                <div class="section-heading">
+                    <p class="eyebrow">Plan your renovation</p>
+                    <h2>Kitchen Cabinet Price Estimator</h2>
+                    <p>Get an early price reference based on the cabinet length you enter.</p>
+                </div>
+
+                <div class="calculator-panel">
+                    <div class="calculator-grid">
+                        <div class="form-field">
+                            <label for="area">Area</label>
+                            <select id="area">
+                                <option value="">Select area</option>
+                                <option value="selangor">Selangor</option>
+                                <option value="kuala-lumpur">Kuala Lumpur</option>
+                                <option value="penang">Penang</option>
+                                <option value="johor">Johor</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="layout">Layout</label>
+                            <select id="layout">
+                                <option value="">Select layout</option>
+                                <option value="straight">Straight</option>
+                                <option value="l-shape">L-Shape</option>
+                                <option value="u-shape">U-Shape</option>
+                                <option value="island">Island</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="length">Total length (ft)</label>
+                            <input type="number" id="length" min="1" step="0.5" placeholder="e.g. 10">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="material">Material</label>
+                            <select id="material">
+                                <option value="">Select material</option>
+                                <option value="melamine">Melamine</option>
+                                <option value="melamine-plywood">Melamine Plywood</option>
+                                <option value="laminate-plywood">Laminate Plywood</option>
+                                <option value="plywood">Plywood</option>
+                                <option value="aluminium-acp">Aluminium ACP</option>
+                                <option value="aluminium-bamboo">Aluminium Bamboo</option>
+                                <option value="full-aluminium">Full Aluminium</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="tableTop">Table top</label>
+                            <select id="tableTop">
+                                <option value="">Select table top</option>
+                                <option value="laminate">Laminate</option>
+                                <option value="quartz">Quartz</option>
+                                <option value="granite">Granite</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button class="button button-dark" type="button" id="quotationButton" style="width:100%; margin-top:22px;">
+                        CALCULATE ESTIMATED PRICE
+                    </button>
+
+                    <div class="calculator-result" aria-live="polite">
+                        <span>Indicative price range</span>
+                        <strong id="estimatedPrice">RM —</strong>
+                        <span id="estimateMessage">Enter your cabinet length to calculate an estimate.</span>
+                    </div>
+
+                    <p class="calculator-disclaimer">
+                        This is an early estimate using the current sample rate of RM260 per ft
+                        and a 30% upper range. It is not a quotation. Material, layout, accessories,
+                        site conditions and installation costs are not yet included in the calculation.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section articles-section" id="articles">
+            <div class="section-inner">
+                <div class="section-heading">
+                    <p class="eyebrow">Learn before you renovate</p>
+                    <h2>Renovation Guides & Articles</h2>
+                    <p>Practical information to help homeowners prepare for renovation decisions.</p>
+                </div>
+
+                <div class="article-preview">
+                    <article class="article-box">
+                        <h3>How to Compare Renovation Companies</h3>
+                        <p>A guide to comparing services, experience and customer feedback.</p>
+                    </article>
+                    <article class="article-box">
+                        <h3>What to Prepare Before Renovation</h3>
+                        <p>Start with your needs, budget, measurements and priorities.</p>
+                    </article>
+                    <article class="article-box">
+                        <h3>Kitchen Cabinet Materials</h3>
+                        <p>Learn about common cabinet materials and questions to ask suppliers.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="contact">
+        <div class="footer-inner">
+            <div>
+                <div class="footer-brand">GUIDENO</div>
+                <p>Find trusted renovation companies.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#companies">Companies</a>
+                <a href="#ai-renovation">AI Design</a>
+                <a href="#calculator">Calculator</a>
+                <a href="#articles">Articles</a>
+                <a href="mailto:hello@example.com">Contact</a>
+                <a href="#disclaimer">Disclaimer</a>
+            </div>
+        </div>
+
+        <div class="copyright" id="disclaimer">
+            <p>
+                GUIDENO is an information platform concept. Company information,
+                reviews and project details should be checked before making a renovation decision.
+                This website does not guarantee the work or services of any company.
+            </p>
+            <p>© 2026 GUIDENO. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Search form: this is a front-end demonstration until company data is connected.
+        const companySearchForm = document.getElementById("companySearchForm");
+        const companySearchInput = document.getElementById("companySearchInput");
+        const searchCategory = document.getElementById("searchCategory");
+        const searchMessage = document.getElementById("searchMessage");
+
+        companySearchForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const keyword = companySearchInput.value.trim();
+            const category = searchCategory.value;
+
+            if (!keyword && !category) {
+                searchMessage.textContent = "Please enter a company name or choose a service category.";
+                return;
+            }
+
+            searchMessage.textContent =
+                "Search is ready for: " +
+                (keyword || "All companies") +
+                (category ? " | " + category : "") +
+                ". Company database connection is the next step.";
+        });
+
+        // Category cards fill the search category.
+        document.querySelectorAll(".category-card").forEach(function(card) {
+            card.addEventListener("click", function() {
+                searchCategory.value = card.dataset.category;
+            });
+        });
+
+        // Local image preview. The image is not uploaded to a server.
+        const roomPhoto = document.getElementById("roomPhoto");
+        const previewImage = document.getElementById("previewImage");
+        const previewPlaceholder = document.getElementById("previewPlaceholder");
+        const aiMessage = document.getElementById("aiMessage");
+        const generateDesignButton = document.getElementById("generateDesignButton");
+        let currentImageUrl = null;
+
+        roomPhoto.addEventListener("change", function() {
+            const file = roomPhoto.files[0];
+
+            if (!file) {
+                return;
+            }
+
+            if (!file.type.startsWith("image/")) {
+                aiMessage.textContent = "Please choose an image file.";
+                roomPhoto.value = "";
+                return;
+            }
+
+            if (currentImageUrl) {
+                URL.revokeObjectURL(currentImageUrl);
+            }
+
+            currentImageUrl = URL.createObjectURL(file);
+            previewImage.src = currentImageUrl;
+            previewImage.style.display = "block";
+            previewPlaceholder.style.display = "none";
+            aiMessage.textContent = "Photo selected. You can now preview your room.";
+        });
+
+        generateDesignButton.addEventListener("click", function() {
+            if (!roomPhoto.files[0]) {
+                aiMessage.textContent = "Please upload a room photo first.";
+                return;
+            }
+
+            aiMessage.textContent =
+                "Your photo preview is ready. Real AI design generation is not connected yet; it requires an AI image service and a secure backend.";
+        });
+
+        // Simple kitchen cabinet estimate based on the sample rate supplied in the original code.
+        const pricing = {
+            basePricePerFt: 260,
+            maxMultiplier: 1.3
+        };
+
+        const quotationButton = document.getElementById("quotationButton");
+        const lengthInput = document.getElementById("length");
+        const estimatedPrice = document.getElementById("estimatedPrice");
+        const estimateMessage = document.getElementById("estimateMessage");
+
+        quotationButton.addEventListener("click", function() {
+            const length = Number(lengthInput.value);
+
+            if (!Number.isFinite(length) || length <= 0) {
+                estimatedPrice.textContent = "RM —";
+                estimateMessage.textContent = "Please enter a cabinet length greater than 0 ft.";
+                return;
+            }
+
+            const minimum = length * pricing.basePricePerFt;
+            const maximum = minimum * pricing.maxMultiplier;
+
+            const formatPrice = function(value) {
+                return "RM " + Math.round(value).toLocaleString("en-MY");
+            };
+
+            estimatedPrice.textContent = formatPrice(minimum) + " – " + formatPrice(maximum);
+            estimateMessage.textContent = "Estimated for " + length + " ft of cabinet length.";
+        });
+    </script>
+</body>
+</html>
